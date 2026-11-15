@@ -13,9 +13,9 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/moderadoras/$(request.auth.uid));
     }
 
-    // Telefone salvo: 55 + DDD + 8 ou 9 dígitos
+    // Celular: 55 + DDD + 9 + 8 dígitos (fixo não recebe SMS nem WhatsApp)
     function telefoneValido(t) {
-      return t is string && t.matches('^55[0-9]{10,11}$');
+      return t is string && t.matches('^55[0-9]{2}9[0-9]{8}$');
     }
 
     function textoAte(v, max) {

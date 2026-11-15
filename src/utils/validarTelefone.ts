@@ -34,19 +34,20 @@ export interface ResultadoValidacaoTelefone {
 }
 
 /**
- * Valida um número de telefone brasileiro (com ou sem formatação).
- * Verifica: quantidade de dígitos, DDD real (lista ANATEL) e,
- * para celulares (11 dígitos), o 9º dígito obrigatório.
+ * Valida um celular brasileiro (com ou sem formatação).
+ * Só celular: o número da usuária e o dos contatos de confiança
+ * precisam receber SMS e WhatsApp, o que um telefone fixo não recebe.
+ * Verifica: 11 dígitos, DDD real (lista ANATEL) e o 9 depois do DDD.
  */
 export function validarTelefone(valor: string): ResultadoValidacaoTelefone {
     const digitos = valor.replace(/\D/g, '');
 
     if (!digitos) {
-        return { valido: false, mensagem: 'Informe o telefone.' };
+        return { valido: false, mensagem: 'Informe o celular.' };
     }
 
-    if (digitos.length !== 10 && digitos.length !== 11) {
-        return { valido: false, mensagem: 'Telefone deve ter 10 ou 11 dígitos.' };
+    if (digitos.length !== 11) {
+        return { valido: false, mensagem: 'Informe o celular com DDD e o 9: (53) 9XXXX-XXXX.' };
     }
 
     const ddd = parseInt(digitos.slice(0, 2), 10);
@@ -54,15 +55,13 @@ export function validarTelefone(valor: string): ResultadoValidacaoTelefone {
         return { valido: false, mensagem: 'DDD inválido.' };
     }
 
-    // Celular (11 dígitos) precisa começar com 9 após o DDD
-    if (digitos.length === 11 && digitos[2] !== '9') {
+    if (digitos[2] !== '9') {
         return { valido: false, mensagem: 'Número de celular inválido.' };
     }
 
-    // Evita sequências óbvias tipo (53) 00000-0000 ou (53) 11111-1111
-    const numeroSemDdd = digitos.slice(2);
-    if (/^(\d)\1+$/.test(numeroSemDdd)) {
-        return { valido: false, mensagem: 'Número de telefone inválido.' };
+    // Evita sequências óbvias tipo (53) 99999-9999
+    if (/^(\d)\1+$/.test(digitos.slice(2))) {
+        return { valido: false, mensagem: 'Número de celular inválido.' };
     }
 
     return { valido: true };

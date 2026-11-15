@@ -20,7 +20,7 @@ const texto = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= m
             const extras = Object.keys(d).filter((k) => !PERMITIDOS.includes(k));
             if (extras.length) problemas.push(`campos a mais: ${extras.join(', ')}`);
             if (!texto(d.nome, 100)) problemas.push('nome inválido');
-            if (!/^55[0-9]{10,11}$/.test(d.telefone ?? '')) problemas.push(`telefone inválido: ${JSON.stringify(d.telefone)}`);
+            if (!/^55[0-9]{2}9[0-9]{8}$/.test(d.telefone ?? '')) problemas.push(`telefone inválido: ${JSON.stringify(d.telefone)}`);
             if (!texto(d.bairro, 60)) problemas.push('bairro inválido');
             if (d.ultimaPublicacao) problemas.push(`última publicação: ${d.ultimaPublicacao.toDate().toLocaleString('pt-BR')}`);
         }
