@@ -36,6 +36,18 @@ const Stack = createNativeStackNavigator();
 const navegacao = createNavigationContainerRef<any>();
 const DISFARCE = 'BlocoDeNotas';
 
+// Captura de tela liberada só no build "defesa" (eas.json), para permitir
+// espelhar a tela na apresentação. Nos demais builds, fica bloqueada.
+const PERMITIR_CAPTURA = process.env.EXPO_PUBLIC_PERMITIR_CAPTURA === 'true';
+
+// Bloqueia capturas de tela e deixa em branco a miniatura em "Apps recentes",
+// que mostraria a tela real do app mesmo com o disfarce.
+// Fica num componente próprio para o hook não ser chamado condicionalmente.
+function BloqueioDeCaptura() {
+  usePreventScreenCapture();
+  return null;
+}
+
 // Botão de saída rápida: troca a pilha inteira pelo Bloco de Notas,
 // para que o "voltar" do Android não revele o app.
 function irParaDisfarce() {
@@ -43,9 +55,6 @@ function irParaDisfarce() {
 }
 
 export default function App() {
-  // Bloqueia capturas de tela e deixa em branco a miniatura em "Apps recentes",
-  // que mostraria a tela real do app mesmo com o disfarce
-  usePreventScreenCapture();
   const [rotaInicial, setRotaInicial] = useState<string | null>(null);
   const [rotaAtual, setRotaAtual] = useState<string | undefined>();
 
@@ -70,6 +79,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
+      {!PERMITIR_CAPTURA && <BloqueioDeCaptura />}
       <NavigationContainer
         ref={navegacao}
         onStateChange={() => setRotaAtual(navegacao.getCurrentRoute()?.name)}

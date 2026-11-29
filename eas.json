@@ -13,6 +13,12 @@
         "buildType": "apk"
       }
     },
+    "defesa": {
+      "extends": "preview",
+      "env": {
+        "EXPO_PUBLIC_PERMITIR_CAPTURA": "true"
+      }
+    },
     "production": {}
   }
 }
