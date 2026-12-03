@@ -21,6 +21,7 @@ import {
 } from '../services/alertaService';
 import { useGravacaoSOS } from '../hooks/useGravacaoSOS';
 import { abrirLink } from '../utils/abrirLink';
+import { dataHoraAgora } from '../utils/dataHora';
 import { colors, spacing, radius } from '../theme/colors';
 
 interface BotaoProps {
@@ -42,7 +43,7 @@ export default function EmergenciaScreen({ navigation }: any) {
     useGravacaoSOS();
     const [contatos, setContatos] = useState<Contato[]>([]);
     const [localizacao, setLocalizacao] = useState<string | null>(null); // null = buscando
-    const [quando] = useState(() => new Date().toLocaleString('pt-BR').slice(0, 17)); // 15/10/2026, 20:30
+    const [quando] = useState(dataHoraAgora);
     const smsAberto = useRef(false);
 
     // Contatos (cópia local) e localização
@@ -122,7 +123,7 @@ export default function EmergenciaScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
     tela: { flex: 1, backgroundColor: colors.emergency },
-    conteudo: { padding: spacing.lg, paddingBottom: 88, gap: spacing.sm },
+    conteudo: { padding: spacing.lg, paddingBottom: spacing.saidaRapida, gap: spacing.sm },
     icone: { alignSelf: 'center' },
     titulo: { fontSize: 24, fontWeight: '700', color: colors.white, textAlign: 'center' },
     texto: { fontSize: 15, color: colors.white, textAlign: 'center', marginVertical: spacing.sm },

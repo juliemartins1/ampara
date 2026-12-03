@@ -9,7 +9,7 @@ export const formStyles = StyleSheet.create({
     },
     content: {
         padding: spacing.lg,
-        paddingBottom: 88, // espaço para a saída rápida
+        paddingBottom: spacing.saidaRapida,
     },
     cartao: {
         backgroundColor: colors.surface,

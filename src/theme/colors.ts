@@ -29,6 +29,7 @@ export const spacing = {
     md: 16,
     lg: 24,
     xl: 32,
+    saidaRapida: 88, // espaço para o botão de saída rápida
 };
 
 export const radius = {

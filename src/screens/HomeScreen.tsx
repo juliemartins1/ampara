@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     },
     content: {
         padding: 20,
-        paddingBottom: 88, // espaço para o botão de saída rápida
+        paddingBottom: spacing.saidaRapida,
     },
     headerBar: {
         flexDirection: 'row',

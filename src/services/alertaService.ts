@@ -3,6 +3,7 @@ import * as Location from 'expo-location';
 import * as SMS from 'expo-sms';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Contato } from './contatosService';
+import { dataHoraAgora } from '../utils/dataHora';
 
 const LIMITE_GPS_MS = 10000; // tempo máximo esperando a posição atual
 const LIMITE_ENDERECO_MS = 3000; // tempo máximo esperando o endereço por escrito
@@ -57,7 +58,7 @@ async function enderecoDe(latitude: number, longitude: number): Promise<string> 
         latitude,
         longitude,
         endereco,
-        horario: new Date().toLocaleString('pt-BR').slice(0, 17),
+        horario: dataHoraAgora(),
     };
     AsyncStorage.setItem(CHAVE_ULTIMA_LOCALIZACAO, JSON.stringify(nova)).catch(() => { });
     return endereco;

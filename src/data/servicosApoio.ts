@@ -185,10 +185,3 @@ export const servicosApoio: ServicoApoio[] = [
         longitude: -52.1021254,
     },
 ];
-
-export const regiaoInicial = {
-    latitude: -32.10,
-    longitude: -52.12,
-    latitudeDelta: 0.28,
-    longitudeDelta: 0.16,
-};

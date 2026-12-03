@@ -20,6 +20,7 @@ import {
     descreverRegistro,
 } from '../services/registrosService';
 import { colors, spacing, radius, typography } from '../theme/colors';
+import { dataHoraAgora } from '../utils/dataHora';
 
 const escapar = (texto: string) =>
     texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
@@ -59,7 +60,7 @@ async function montarHtml({ quando, onde, tipos, descricao, fotos, audios }: Dad
 }
 
 export default function RelatoScreen({ navigation }: any) {
-    const [quando, setQuando] = useState(new Date().toLocaleString('pt-BR').slice(0, 17));
+    const [quando, setQuando] = useState(dataHoraAgora());
     const [onde, setOnde] = useState('');
     const [descricao, setDescricao] = useState('');
     const [tipos, setTipos] = useState<TipoViolencia[]>([]);

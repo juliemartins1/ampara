@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     },
     content: {
         padding: 24,
-        paddingBottom: 88, // espaço para o botão de saída rápida
+        paddingBottom: spacing.saidaRapida,
     },
     titulo: {
         ...typography.title,

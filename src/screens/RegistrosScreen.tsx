@@ -180,7 +180,7 @@ export default function RegistrosScreen({ navigation, route }: any) {
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.background },
-    lista: { padding: spacing.lg, paddingBottom: 88 },
+    lista: { padding: spacing.lg, paddingBottom: spacing.saidaRapida },
     aviso: {
         flexDirection: 'row',
         gap: spacing.sm,

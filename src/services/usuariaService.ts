@@ -81,15 +81,17 @@ export async function sairDaConta() {
     await signOut(auth);
 }
 
-/** Exclui a conta e todos os dados (pede a senha de novo). */
-export async function excluirConta(senha: string) {
+/** Confirma a senha atual (o Firebase exige login recente). */
+async function reautenticar(senha: string) {
     const user = auth.currentUser;
     if (!user || !user.email) throw new Error('Usuária não autenticada.');
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, senha));
+    return user;
+}
 
-    await reauthenticateWithCredential(
-        user,
-        EmailAuthProvider.credential(user.email, senha)
-    );
+/** Exclui a conta e todos os dados (pede a senha de novo). */
+export async function excluirConta(senha: string) {
+    const user = await reautenticar(senha);
 
     // Subcoleções não são apagadas junto: apaga os contatos um a um
     const contatos = await getDocs(
@@ -106,12 +108,6 @@ export async function excluirConta(senha: string) {
 
 /** Troca a senha confirmando a atual. */
 export async function alterarSenha(senhaAtual: string, novaSenha: string) {
-    const user = auth.currentUser;
-    if (!user || !user.email) throw new Error('Usuária não autenticada.');
-
-    await reauthenticateWithCredential(
-        user,
-        EmailAuthProvider.credential(user.email, senhaAtual)
-    );
+    const user = await reautenticar(senhaAtual);
     await updatePassword(user, novaSenha);
 }
