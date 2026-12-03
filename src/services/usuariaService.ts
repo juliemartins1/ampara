@@ -22,6 +22,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { auth, db } from './firebaseConfig';
 import { CHAVE_ULTIMA_LOCALIZACAO } from './alertaService';
 import { CHAVE_CACHE_CONTATOS } from './contatosService';
+import { removerCodigoDisfarce } from './disguiseMode';
 import { pastaDaUsuaria } from './registrosService';
 import { emailFoiVerificado } from './verificarEmailService';
 
@@ -73,9 +74,14 @@ export function enviarEmailRedefinicaoSenha(email: string) {
     return sendPasswordResetEmail(auth, email.trim());
 }
 
-/** Apaga dados locais sensíveis ao sair (outra pessoa pode usar o celular). */
+/**
+ * Apaga dados locais sensíveis ao sair (outra pessoa pode usar o celular).
+ * O código de saída do disfarce fica no SecureStore com uma chave única do aparelho,
+ * então também precisa ser apagado aqui; senão a próxima conta herdaria o código.
+ */
 async function limparDadosLocais() {
     await AsyncStorage.multiRemove([CHAVE_CACHE_CONTATOS, CHAVE_ULTIMA_LOCALIZACAO]).catch(() => { });
+    await removerCodigoDisfarce().catch(() => { });
 }
 
 export async function sairDaConta() {
