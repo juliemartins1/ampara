@@ -1,8 +1,4 @@
-// src/screens/EmergenciaScreen.tsx
-// Aberta pelo botão SOS: pega a localização, abre o SMS para todos os
-// contatos de confiança, oferece WhatsApp/Telegram por contato e o 190.
-// Enquanto a tela está aberta, o áudio é gravado na pasta interna do app
-// (e é salvo ao sair da tela por qualquer caminho, inclusive a saída rápida).
+// Tela do SOS: localização, alerta e gravação de áudio
 import React, { useEffect, useRef, useState } from 'react';
 import {
     View,
@@ -49,13 +45,13 @@ export default function EmergenciaScreen({ navigation }: any) {
     const [quando] = useState(() => new Date().toLocaleString('pt-BR').slice(0, 17)); // 15/10/2026, 20:30
     const smsAberto = useRef(false);
 
-    // Contatos (cache local primeiro, funciona offline) e localização
+    // Contatos (cópia local) e localização
     useEffect(() => {
         buscarContatosParaEmergencia().then(setContatos).catch(() => setContatos([]));
         obterLocalizacao().then(setLocalizacao).catch(() => setLocalizacao(''));
     }, []);
 
-    // O botão voltar do Android não fecha a tela por engano
+    // Bloqueia o voltar do Android
     useEffect(() => {
         const sub = BackHandler.addEventListener('hardwareBackPress', () => true);
         return () => sub.remove();
@@ -63,7 +59,7 @@ export default function EmergenciaScreen({ navigation }: any) {
 
     const mensagem = localizacao === null ? null : montarMensagem(localizacao, quando);
 
-    // Abre o SMS uma única vez, assim que a mensagem estiver pronta
+    // Abre o SMS uma vez, com a mensagem pronta
     useEffect(() => {
         if (mensagem && contatos.length && !smsAberto.current) {
             smsAberto.current = true;

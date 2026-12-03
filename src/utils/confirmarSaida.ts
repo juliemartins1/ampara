@@ -1,5 +1,4 @@
-// Pergunta antes de sair da conta e volta para o Login sem histórico.
-// Antes essa mesma função estava copiada na Home, nas Configurações e no Perfil.
+// Confirma e sai da conta, voltando ao Login
 import { Alert } from 'react-native';
 import { sairDaConta } from '../services/usuariaService';
 

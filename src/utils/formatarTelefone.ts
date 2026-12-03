@@ -1,6 +1,4 @@
-// src/utils/formatarTelefone.ts
-// Funções de telefone compartilhadas entre cadastro de usuária, contatos e perfil.
-// No Firestore o telefone é salvo como "55" + DDD + número (ex.: 5553999999999).
+// Telefone: máscara e formato salvo (55 + DDD + número)
 
 /** Aplica a máscara (53) 99999-9999 enquanto a usuária digita. */
 export function formatarTelefone(valor: string): string {
@@ -17,11 +15,7 @@ export function telefoneParaSalvar(valorFormatado: string): string {
     return `55${valorFormatado.replace(/\D/g, '')}`;
 }
 
-/**
- * "5553999999999" -> "(53) 99999-9999".
- * Só remove o "55" quando o número tem 12 ou 13 dígitos (ou seja, veio com
- * código do país), porque 55 também é um DDD válido do RS.
- */
+/** "5553999999999" -> "(53) 99999-9999" (só tira o 55 com 12 ou 13 dígitos). */
 export function telefoneParaExibicao(salvo: string): string {
     const digitos = salvo.replace(/\D/g, '');
     const semPais =

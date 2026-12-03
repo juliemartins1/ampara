@@ -2,7 +2,7 @@ export const colors = {
     //cores principais
     primary: '#8810b7',
     primaryDark: '#72268b',
-    primaryDeep: '#3d1450', // roxo bem escuro, pra fundos de cartão tipo o mockup
+    primaryDeep: '#3d1450', // roxo escuro dos cartões
     primaryLight: '#8d51a3',
     primarySoft: '#F1E4F5',
     //cor de emergencia

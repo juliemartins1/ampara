@@ -1,7 +1,4 @@
-// src/services/contatosService.ts
-// Toda a leitura e escrita dos contatos de confiança fica aqui, em vez de
-// espalhada pelas telas. Caminho no Firestore:
-//   usuarias/{uid}/contatosConfianca/{contatoId}
+// Contatos de confiança: usuarias/{uid}/contatosConfianca
 import {
     addDoc,
     collection,
@@ -51,11 +48,7 @@ function salvarCache(lista: Contato[]) {
     AsyncStorage.setItem(CHAVE_CACHE_CONTATOS, JSON.stringify(lista)).catch(() => { });
 }
 
-/**
- * Escuta os contatos em tempo real. Qualquer criação, edição ou exclusão
- * aparece na hora em todas as telas que estiverem ouvindo.
- * Retorna a função que cancela a escuta (usar no cleanup do useEffect).
- */
+/** Escuta os contatos em tempo real. Retorna a função que cancela. */
 export function ouvirContatos(
     aoMudar: (contatos: Contato[]) => void,
     aoFalhar?: (erro: Error) => void
@@ -71,7 +64,7 @@ export function ouvirContatos(
     );
 }
 
-/** Usado futuramente pelo SOS: tenta a cópia local primeiro (funciona offline). */
+/** Usado pelo SOS: tenta a cópia local primeiro. */
 export async function buscarContatosParaEmergencia(): Promise<Contato[]> {
     try {
         const cache = await AsyncStorage.getItem(CHAVE_CACHE_CONTATOS);

@@ -1,4 +1,3 @@
-// src/screens/HomeScreen.tsx
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -76,8 +75,7 @@ export default function HomeScreen({ navigation }: any) {
     const [nomeUsuaria, setNomeUsuaria] = useState('');
     const [contatos, setContatos] = useState<Contato[]>([]);
 
-    // Tempo real: se a usuária editar o nome ou um contato, a Home já aparece
-    // atualizada. O contatosService também atualiza o cache usado pelo SOS.
+    // Atualiza nome e contatos em tempo real
     useEffect(() => {
         const pararUsuaria = ouvirUsuaria((dados) => setNomeUsuaria((dados?.nome || '').split(' ')[0]));
         const pararContatos = ouvirContatos(setContatos);
@@ -87,8 +85,7 @@ export default function HomeScreen({ navigation }: any) {
         };
     }, []);
 
-    // Pede as permissões antes de uma emergência e deixa a localização pronta,
-    // para o SOS não esperar o GPS nem mostrar pedidos de permissão
+    // Pede permissões e salva a localização antes do SOS
     useEffect(() => {
         (async () => {
             await aquecerLocalizacao();

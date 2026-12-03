@@ -1,5 +1,4 @@
-// src/services/usuariaService.ts
-// Operações sobre a conta e os dados da usuária (documento usuarias/{uid}).
+// Conta e dados da usuária
 import {
     EmailAuthProvider,
     deleteUser,
@@ -60,10 +59,7 @@ export function atualizarUsuaria(dados: DadosEditaveis) {
     });
 }
 
-/**
- * Tela certa para a sessão atual. Usada ao abrir o app, no login e ao sair do disfarce:
- *   sem login -> Login | e-mail não verificado -> VerificarEmail | verificada -> Home
- */
+/** Tela inicial conforme a sessão: Login, VerificarEmail ou Home. */
 export async function rotaDaSessao(): Promise<'Login' | 'VerificarEmail' | 'Home'> {
     if (!auth.currentUser) return 'Login';
     return (await emailFoiVerificado().catch(() => false)) ? 'Home' : 'VerificarEmail';
@@ -74,11 +70,7 @@ export function enviarEmailRedefinicaoSenha(email: string) {
     return sendPasswordResetEmail(auth, email.trim());
 }
 
-/**
- * Apaga dados locais sensíveis ao sair (outra pessoa pode usar o celular).
- * O código de saída do disfarce fica no SecureStore com uma chave única do aparelho,
- * então também precisa ser apagado aqui; senão a próxima conta herdaria o código.
- */
+/** Apaga dados locais ao sair (inclui o código do disfarce). */
 async function limparDadosLocais() {
     await AsyncStorage.multiRemove([CHAVE_CACHE_CONTATOS, CHAVE_ULTIMA_LOCALIZACAO]).catch(() => { });
     await removerCodigoDisfarce().catch(() => { });
@@ -89,11 +81,7 @@ export async function sairDaConta() {
     await signOut(auth);
 }
 
-/**
- * Exclui a conta e todos os dados da usuária (LGPD / exigência da Google Play).
- * O Firebase só permite excluir a conta com login recente, por isso
- * pedimos a senha de novo (reautenticação).
- */
+/** Exclui a conta e todos os dados (pede a senha de novo). */
 export async function excluirConta(senha: string) {
     const user = auth.currentUser;
     if (!user || !user.email) throw new Error('Usuária não autenticada.');
@@ -103,8 +91,7 @@ export async function excluirConta(senha: string) {
         EmailAuthProvider.credential(user.email, senha)
     );
 
-    // O Firestore não apaga subcoleções junto com o documento pai,
-    // então os contatos precisam ser apagados um por um.
+    // Subcoleções não são apagadas junto: apaga os contatos um a um
     const contatos = await getDocs(
         collection(db, 'usuarias', user.uid, 'contatosConfianca')
     );
@@ -112,15 +99,12 @@ export async function excluirConta(senha: string) {
     await deleteDoc(doc(db, 'usuarias', user.uid));
 
     await limparDadosLocais();
-    // Áudios, fotos e relatos desta conta: sem a conta, ninguém mais conseguiria abri-los
+    // Apaga os registros desta conta
     await FileSystem.deleteAsync(pastaDaUsuaria(user.uid), { idempotent: true }).catch(() => { });
-    await deleteUser(user); // por último: sem login, o Firestore não deixaria apagar
+    await deleteUser(user); // por último
 }
 
-/**
- * Troca a senha sem enviar e-mail. O Firebase exige login recente para
- * isso, então confirmamos a senha atual antes (reautenticação).
- */
+/** Troca a senha confirmando a atual. */
 export async function alterarSenha(senhaAtual: string, novaSenha: string) {
     const user = auth.currentUser;
     if (!user || !user.email) throw new Error('Usuária não autenticada.');

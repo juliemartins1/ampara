@@ -1,5 +1,4 @@
-// src/components/BotaoSOS.tsx
-// Segurar por 2 s para acionar: evita toque acidental (no bolso, por exemplo).
+// Botão SOS: segurar 2 s para acionar
 import React, { useRef } from 'react';
 import { Animated, Pressable, Text, StyleSheet, Vibration } from 'react-native';
 import { colors, spacing } from '../theme/colors';

@@ -1,6 +1,4 @@
-// src/components/BotaoDisfarce.tsx
-// Saída rápida: um toque leva ao Bloco de Notas, de qualquer tela.
-// Fica no canto inferior esquerdo para não cobrir os botões "+" das listas.
+// Botão de saída rápida para o Bloco de Notas
 import React from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

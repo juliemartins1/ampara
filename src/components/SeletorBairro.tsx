@@ -1,5 +1,4 @@
-// src/components/SeletorBairro.tsx
-// Campo "Bairro" com lista pesquisável (mesmo comportamento do cadastro).
+// Campo de bairro com busca
 import React, { useState } from 'react';
 import {
     View,

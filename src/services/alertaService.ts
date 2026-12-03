@@ -1,5 +1,4 @@
-// src/services/alertaService.ts
-// Localização e mensagem do alerta SOS, e envio por SMS, WhatsApp e Telegram.
+// Localização e mensagem do alerta SOS
 import * as Location from 'expo-location';
 import * as SMS from 'expo-sms';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -10,8 +9,7 @@ const LIMITE_ENDERECO_MS = 3000; // tempo máximo esperando o endereço por escr
 const POSICAO_RECENTE_MS = 2 * 60 * 1000; // posição de até 2 min atrás serve
 const DISTANCIA_MAXIMA_M = 200; // endereço guardado só vale se ela estiver perto dele
 
-// Última localização obtida (e o endereço, quando havia internet).
-// Fica no AsyncStorage, que é privado do app, e é apagada ao sair da conta.
+// Última localização salva (apagada ao sair da conta)
 export const CHAVE_ULTIMA_LOCALIZACAO = '@ampara_ultima_localizacao';
 
 interface LocalizacaoGuardada {
@@ -21,7 +19,7 @@ interface LocalizacaoGuardada {
     horario: string; // "15/10/2026, 22:56"
 }
 
-// Resolve com null se a promessa demorar mais que o limite
+// Retorna null se passar do limite
 function comLimite<T>(promessa: Promise<T>, ms: number): Promise<T | null> {
     return Promise.race([promessa.catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), ms))]);
 }
@@ -40,8 +38,7 @@ async function lerGuardada(): Promise<LocalizacaoGuardada | null> {
     return salvo ? JSON.parse(salvo) : null;
 }
 
-// Endereço por escrito: com internet, busca o atual; sem internet, usa o
-// guardado se ela estiver a menos de 200 m dele. Guarda sempre a posição nova.
+// Endereço atual, ou o salvo se estiver a menos de 200 m
 async function enderecoDe(latitude: number, longitude: number): Promise<string> {
     const lugares = await comLimite(Location.reverseGeocodeAsync({ latitude, longitude }), LIMITE_ENDERECO_MS);
     const l = lugares?.[0];
@@ -66,8 +63,7 @@ async function enderecoDe(latitude: number, longitude: number): Promise<string> 
     return endereco;
 }
 
-// Chamar na Home: pede a permissão antes da emergência e já guarda a
-// localização e o endereço, para o SOS ter algo a mandar mesmo sem internet.
+// Pede permissão e salva a localização antes do SOS
 export async function aquecerLocalizacao() {
     const { granted } = await Location.requestForegroundPermissionsAsync();
     if (!granted) return;
@@ -78,8 +74,7 @@ export async function aquecerLocalizacao() {
     if (posicao) await enderecoDe(posicao.coords.latitude, posicao.coords.longitude);
 }
 
-// A primeira das duas que responder: a equilibrada (rede/Wi-Fi, rápida com internet)
-// ou a alta (GPS por satélite, que é a que funciona sem internet).
+// Usa a primeira posição que responder (rede ou GPS)
 function posicaoAtual() {
     return new Promise<Location.LocationObject | null>((resolve) => {
         let pendentes = 2;
@@ -119,8 +114,7 @@ export async function obterLocalizacao(): Promise<string> {
         return (endereco ? `\nEndereço aproximado: ${endereco}` : '') + linkMapa(latitude, longitude);
     }
 
-    // 4. Nem o GPS respondeu: manda a última localização que o Ampara guardou,
-    //    avisando que pode não ser a atual
+    // 4. Sem GPS: usa a última localização salva
     const g = await lerGuardada();
     if (!g) return '';
     return (
@@ -131,7 +125,7 @@ export async function obterLocalizacao(): Promise<string> {
 }
 
 export function montarMensagem(localizacao: string, quando: string) {
-    // Sem o nome do app: o SMS fica salvo no celular e o agressor pode ler
+    // Sem o nome do app na mensagem
     return `SOS - Preciso de ajuda! ${quando}.${localizacao}`;
 }
 

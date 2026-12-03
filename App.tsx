@@ -36,20 +36,16 @@ const Stack = createNativeStackNavigator();
 const navegacao = createNavigationContainerRef<any>();
 const DISFARCE = 'BlocoDeNotas';
 
-// Captura de tela liberada só no build "defesa" (eas.json), para permitir
-// espelhar a tela na apresentação. Nos demais builds, fica bloqueada.
+// Libera captura de tela só no build de defesa
 const PERMITIR_CAPTURA = process.env.EXPO_PUBLIC_PERMITIR_CAPTURA === 'true';
 
-// Bloqueia capturas de tela e deixa em branco a miniatura em "Apps recentes",
-// que mostraria a tela real do app mesmo com o disfarce.
-// Fica num componente próprio para o hook não ser chamado condicionalmente.
+// Bloqueia captura de tela e a miniatura em Apps recentes
 function BloqueioDeCaptura() {
   usePreventScreenCapture();
   return null;
 }
 
-// Botão de saída rápida: troca a pilha inteira pelo Bloco de Notas,
-// para que o "voltar" do Android não revele o app.
+// Saída rápida: volta ao Bloco de Notas sem histórico
 function irParaDisfarce() {
   if (navegacao.isReady()) navegacao.reset({ index: 0, routes: [{ name: DISFARCE }] });
 }
@@ -59,8 +55,7 @@ export default function App() {
   const [rotaAtual, setRotaAtual] = useState<string | undefined>();
 
   useEffect(() => {
-    // Espera o Firebase recuperar a sessão salva e decide a primeira tela:
-    // disfarce ativo -> Bloco de Notas; senão, a tela da sessão (Login, Verificar e-mail ou Home)
+    // Decide a primeira tela: disfarce ou sessão
     const pararDeOuvir = onAuthStateChanged(auth, async () => {
       pararDeOuvir(); // só precisamos da primeira resposta
       const rota = (await getDisguiseModeEnabled()) ? DISFARCE : await rotaDaSessao();

@@ -8,7 +8,7 @@ import CartaoPublicacao from '../components/CartaoPublicacao';
 import { Publicacao } from '../types/models';
 
 type Aba = 'pendentes' | 'denunciadas';
-const LIMITE_LISTA = 50; // a moderação trabalha nas 50 primeiras; as próximas aparecem ao resolver estas
+const LIMITE_LISTA = 50; // 50 por vez
 
 export default function ModeracaoScreen() {
     const [autorizada, setAutorizada] = useState<boolean | null>(null);

@@ -1,8 +1,4 @@
-// Configuração compartilhada do Firebase (credenciais do projeto).
-// Não contém lógica de inicialização de Auth — isso fica em
-// firebaseConfig.native.ts (Android/iOS) e firebaseConfig.web.ts (navegador),
-// já que cada plataforma exige uma forma diferente de configurar a
-// persistência do Firebase Auth.
+// Credenciais do Firebase (compartilhadas)
 
 export const firebaseConfig = {
     apiKey: "AIzaSyAYxQgYd60OCTHEk3ksXu0iWTEzrzk5AT0",

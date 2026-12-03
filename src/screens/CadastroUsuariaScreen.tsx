@@ -1,4 +1,3 @@
-// src/screens/CadastroUsuariaScreen.tsx
 import React, { useState } from 'react';
 import { Text, TouchableOpacity, Alert } from 'react-native';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
@@ -70,18 +69,16 @@ export default function CadastroUsuariaScreen({ navigation }: any) {
         try {
             const credencial = await createUserWithEmailAndPassword(auth, email.trim(), senha);
 
-            // Se esta gravação falhar, a conta JÁ existe no Auth: o erro
-            // 'permission-denied' tem mensagem própria em mensagemErroAuth.
+            // Se falhar aqui, a conta já existe no Auth
             await setDoc(doc(db, 'usuarias', credencial.user.uid), {
                 nome: nome.trim(),
-                email: credencial.user.email, // igual ao do login (o Firebase guarda em minúsculas)
+                email: credencial.user.email, // igual ao do login (minúsculas)
                 telefone: telefoneParaSalvar(telefone),
                 bairro,
                 createdAt: serverTimestamp(),
             });
 
-            // A conta criada já fica logada: envia o link e segue para a tela de confirmação.
-            // Se o envio falhar, a tela tem o botão "Reenviar e-mail".
+            // Envia o link e vai para a confirmação
             await enviarLinkVerificacao().catch((e) => console.error('Erro ao enviar link:', e));
             Alert.alert('Cadastro realizado', 'Enviamos um link de confirmação para o seu e-mail.');
             navigation.reset({ index: 0, routes: [{ name: 'VerificarEmail' }] });

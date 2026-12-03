@@ -1,9 +1,4 @@
-// src/services/verificarEmailService.ts
-// Verificação de e-mail pelo próprio Firebase Authentication (gratuito):
-// 1. O Firebase envia um e-mail com um link.
-// 2. Ao tocar no link, o SERVIDOR do Google marca a conta como verificada.
-// 3. A marcação vai dentro do token de login (email_verified), que ninguém
-//    consegue falsificar, e as regras do Firestore conferem esse valor.
+// Verificação de e-mail pelo Firebase (link)
 import { reload, sendEmailVerification } from 'firebase/auth';
 import { auth } from './firebaseConfig';
 
@@ -21,16 +16,12 @@ export function enviarLinkVerificacao() {
     return sendEmailVerification(usuariaAtual());
 }
 
-/**
- * A usuária logada já tocou no link? Usado ao abrir o app, no login e na tela
- * de verificação. Sem internet, vale o último valor que o Firebase guardou
- * no celular (assim quem já é verificada não fica presa nem sem o SOS).
- */
+/** A usuária já confirmou o e-mail? Sem internet, usa o último valor salvo. */
 export async function emailFoiVerificado(): Promise<boolean> {
     const user = usuariaAtual();
     try {
         await reload(user);
-        // Renova o token para as regras do Firestore já enxergarem a verificação
+        // Renova o token para as regras verem a verificação
         if (user.emailVerified) await user.getIdToken(true);
     } catch {
         // sem internet: segue com o valor guardado

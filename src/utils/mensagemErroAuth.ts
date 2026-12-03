@@ -1,6 +1,4 @@
-// src/utils/mensagemErroAuth.ts
-// Traduz os códigos de erro do Firebase para mensagens em português.
-// Antes existiam três versões disso (login, cadastro e usuariaService).
+// Mensagens de erro do Firebase em português
 import { TAMANHO_MINIMO_SENHA } from './validacao';
 
 type Contexto = 'login' | 'cadastro' | 'conta';
@@ -19,7 +17,7 @@ const POR_CONTEXTO: Record<Contexto, Record<string, string>> = {
         'auth/user-not-found': 'E-mail ou senha incorretos.',
     },
     cadastro: {
-        // Mensagem neutra: "já cadastrado" contaria a quem testa o e-mail dela que ela usa o app
+        // Mensagem neutra para não revelar o cadastro
         'auth/email-already-in-use':
             'Não foi possível criar a conta com este e-mail. Se você já tem conta, entre ou use "Esqueci minha senha".',
         'auth/operation-not-allowed': 'Cadastro por e-mail e senha não está habilitado no momento.',

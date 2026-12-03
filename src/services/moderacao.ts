@@ -30,7 +30,7 @@ export const MOTIVOS_DENUNCIA: { valor: MotivoDenuncia; rotulo: string }[] = [
     { valor: 'outro', rotulo: 'Outro motivo' },
 ];
 
-// Verifica se existe o documento moderadoras/{uid} da usuária logada
+// Usuária logada é moderadora?
 export async function ehModeradora(): Promise<boolean> {
     const uid = auth.currentUser?.uid;
     if (!uid) return false;
@@ -43,8 +43,7 @@ export async function ehModeradora(): Promise<boolean> {
     }
 }
 
-// A usuária logada já denunciou esta publicação?
-// (as regras permitem que ela leia a própria denúncia: denuncias/{uid})
+// Usuária já denunciou esta publicação?
 export async function jaDenunciei(publicacaoId: string): Promise<boolean> {
     const uid = auth.currentUser?.uid;
     if (!uid) return false;
@@ -52,13 +51,12 @@ export async function jaDenunciei(publicacaoId: string): Promise<boolean> {
     return snap.exists();
 }
 
-// Cria a denúncia e soma +1 no contador numa única operação (batch):
-// ou as duas gravações acontecem, ou nenhuma
+// Cria a denúncia e soma no contador (batch)
 export async function denunciarPublicacao(publicacaoId: string, motivo: MotivoDenuncia) {
     const uid = auth.currentUser?.uid;
     if (!uid) throw new Error('sem-sessao');
 
-    // "Já denunciou" é conferido na tela, ao tocar em Denunciar (as regras também barram)
+    // As regras também barram denúncia repetida
     const batch = writeBatch(db);
     batch.set(doc(db, 'publicacoes', publicacaoId, 'denuncias', uid), {
         motivo,

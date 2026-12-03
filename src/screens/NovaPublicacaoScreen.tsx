@@ -8,7 +8,7 @@ import Chips from '../components/Chips';
 import { Categoria, CATEGORIAS, ROTULOS_CATEGORIA } from '../types/models';
 
 const LIMITE = 1000;
-// Detecta algo parecido com telefone (com ou sem DDD) para proteger a identidade
+// Detecta telefone no texto
 const REGEX_TELEFONE = /\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/;
 
 export default function NovaPublicacaoScreen() {
@@ -40,9 +40,7 @@ export default function NovaPublicacaoScreen() {
 
         setEnviando(true);
         try {
-            // A publicação não guarda quem escreveu. A autoria fica em
-            // publicacoes/{id}/privado/autoria, que só as moderadoras leem.
-            // As duas gravações vão juntas: ou ambas acontecem, ou nenhuma.
+            // Autoria fica em privado/autoria (só a moderação lê)
             const ref = doc(collection(db, 'publicacoes'));
             const batch = writeBatch(db);
             batch.set(ref, {
@@ -53,7 +51,7 @@ export default function NovaPublicacaoScreen() {
                 denuncias: 0,
             });
             batch.set(doc(db, 'publicacoes', ref.id, 'privado', 'autoria'), { uid: usuaria.uid });
-            // Hora da publicação: as regras só aceitam uma a cada 5 minutos
+            // Regras: uma publicação a cada 5 min
             batch.update(doc(db, 'usuarias', usuaria.uid), { ultimaPublicacao: serverTimestamp() });
             await batch.commit();
             Alert.alert('Publicação enviada', 'Ela será revisada antes de aparecer no mural.');

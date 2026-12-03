@@ -1,7 +1,4 @@
-// src/screens/VerificarEmailScreen.tsx
-// Aparece depois do cadastro e sempre que a conta ainda não foi verificada.
-// A usuária toca no link do e-mail e volta para o app: ao voltar, o app
-// confere sozinho (ou ela toca em "Já confirmei").
+// Tela de confirmação do e-mail
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator, AppState, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -36,7 +33,7 @@ export default function VerificarEmailScreen({ navigation }: any) {
         }
     }
 
-    // Quando ela volta do aplicativo de e-mail para o Ampara, confere sozinho
+    // Confere ao voltar do app de e-mail
     useEffect(() => {
         const sub = AppState.addEventListener('change', (estado) => {
             if (estado === 'active') conferir(false);

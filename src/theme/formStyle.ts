@@ -1,6 +1,4 @@
-// src/theme/formStyle.ts
-// Estilos compartilhados pelas telas de formulário (login, cadastro,
-// contatos, perfil, senha, publicação, relato).
+// Estilos das telas de formulário
 import { StyleSheet } from 'react-native';
 import { colors, spacing, radius, typography } from './colors';
 
@@ -11,7 +9,7 @@ export const formStyles = StyleSheet.create({
     },
     content: {
         padding: spacing.lg,
-        paddingBottom: 88, // espaço para o botão de saída rápida (canto inferior)
+        paddingBottom: 88, // espaço para a saída rápida
     },
     cartao: {
         backgroundColor: colors.surface,

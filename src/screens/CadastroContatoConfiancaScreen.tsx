@@ -1,6 +1,4 @@
-// src/screens/CadastroContatoConfiancaScreen.tsx
-// Serve para CRIAR e para EDITAR contato. Se a tela receber
-// route.params.contato, entra em modo edição.
+// Criar ou editar contato (edição se vier route.params.contato)
 import React, { useLayoutEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Alert } from 'react-native';
 import { validarTelefone } from '../utils/validarTelefone';
@@ -22,11 +20,11 @@ interface FormErrors {
 }
 
 export default function CadastroContatoConfiancaScreen({ navigation, route }: any) {
-    // Se veio um contato pela navegação, a tela está em modo EDIÇÃO
+    // Modo edição
     const contatoEmEdicao: Contato | undefined = route?.params?.contato;
     const editando = !!contatoEmEdicao;
 
-    // Em modo edição, os campos já começam preenchidos com os dados do contato
+    // Preenche os campos na edição
     const [nome, setNome] = useState(contatoEmEdicao?.nome ?? '');
     const [telefone, setTelefone] = useState(
         contatoEmEdicao ? telefoneParaExibicao(contatoEmEdicao.telefone) : ''
@@ -37,7 +35,7 @@ export default function CadastroContatoConfiancaScreen({ navigation, route }: an
     const [errors, setErrors] = useState<FormErrors>({});
     const [loading, setLoading] = useState(false);
 
-    // Muda o título do cabeçalho conforme o modo
+    // Título conforme o modo
     useLayoutEffect(() => {
         navigation.setOptions({ title: editando ? 'Editar contato' : 'Novo contato' });
     }, [navigation, editando]);

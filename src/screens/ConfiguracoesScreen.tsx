@@ -1,4 +1,3 @@
-// src/screens/ConfiguracoesScreen.tsx
 import React, { useEffect, useState } from 'react';
 import {
     View,
@@ -62,7 +61,7 @@ export default function ConfiguracoesScreen() {
     const [disfarceAtivo, setDisfarceAtivo] = useState(true);
     const [carregando, setCarregando] = useState(true);
     const [temCodigo, setTemCodigo] = useState(false);
-    // Definindo o código: primeiro digita, depois repete para confirmar
+    // Novo código: digitar e repetir
     const [etapaCodigo, setEtapaCodigo] = useState<'novo' | 'repetir' | null>(null);
     const [codigoNovo, setCodigoNovo] = useState('');
 

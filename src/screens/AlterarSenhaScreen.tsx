@@ -1,5 +1,4 @@
-// src/screens/AlterarSenhaScreen.tsx
-// Troca de senha dentro do app, sem enviar e-mail (mais discreto).
+// Troca de senha dentro do app
 import React, { useState } from 'react';
 import { Alert } from 'react-native';
 import { alterarSenha } from '../services/usuariaService';

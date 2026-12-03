@@ -33,12 +33,7 @@ export interface ResultadoValidacaoTelefone {
     mensagem?: string;
 }
 
-/**
- * Valida um celular brasileiro (com ou sem formatação).
- * Só celular: o número da usuária e o dos contatos de confiança
- * precisam receber SMS e WhatsApp, o que um telefone fixo não recebe.
- * Verifica: 11 dígitos, DDD real (lista ANATEL) e o 9 depois do DDD.
- */
+/** Valida celular brasileiro: 11 dígitos, DDD real e o 9. */
 export function validarTelefone(valor: string): ResultadoValidacaoTelefone {
     const digitos = valor.replace(/\D/g, '');
 

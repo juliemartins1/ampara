@@ -1,6 +1,4 @@
-// src/components/Chips.tsx
-// Botões de seleção em formato de "pílula". Usado na relação do contato,
-// na categoria da publicação e nos tipos de violência do relato.
+// Botões de seleção em pílula
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { formStyles } from '../theme/formStyle';

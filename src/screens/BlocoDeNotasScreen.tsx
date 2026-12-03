@@ -1,4 +1,3 @@
-// src/screens/BlocoDeNotasScreen.tsx
 import React, { useState, useEffect } from 'react';
 import {
     View,
@@ -56,20 +55,19 @@ export default function BlocoDeNotasScreen() {
         setNotas(novaLista);
         await AsyncStorage.setItem(NOTAS_STORAGE_KEY, JSON.stringify(novaLista));
     };
-    // Gesto secreto: sai do disfarce para a tela da sessão
-    // (Login, Verificar e-mail ou Home — a mesma regra de quando o app abre)
+    // Gesto secreto: sai do disfarce
     const entrarNoApp = async () => {
         navigation.reset({ index: 0, routes: [{ name: await rotaDaSessao() }] });
     };
 
-    // Se ela definiu um código nas Configurações, ele é pedido antes de entrar
+    // Pede o código, se houver
     const sairDoDisfarce = async () => {
         const codigo = await lerCodigoDisfarce().catch(() => null);
         if (codigo) setCodigoSalvo(codigo);
         else entrarNoApp();
     };
 
-    // Código errado: só fecha, sem mensagem (não denuncia que existe algo escondido)
+    // Código errado: só fecha, sem mensagem
     const conferirCodigo = (digitado: string) => {
         const certo = digitado === codigoSalvo;
         setCodigoSalvo(null);
@@ -101,7 +99,7 @@ export default function BlocoDeNotasScreen() {
         setNotaSelecionada(null);
     };
 
-    // Pede confirmação: antes um toque longo sem querer apagava a nota
+    // Pede confirmação antes de apagar
     const apagarNota = (nota: Nota) => {
         Alert.alert('Apagar nota', `Apagar "${nota.titulo || 'Sem título'}"?`, [
             { text: 'Cancelar', style: 'cancel' },

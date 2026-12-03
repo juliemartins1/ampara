@@ -18,10 +18,9 @@ import {
 import CartaoPublicacao from '../components/CartaoPublicacao';
 import { Publicacao } from '../types/models';
 
-// A partir de quantas denúncias a publicação some do mural até ser revisada
+// Denúncias para esconder a publicação
 const LIMITE_OCULTAR = 3;
-// Quantas publicações (as mais recentes) o mural carrega: sem limite, cada
-// abertura lia o mural inteiro e gastava a cota gratuita do Firestore
+// Limite de publicações carregadas
 const LIMITE_MURAL = 30;
 
 function formatarData(data: Timestamp | null) {
@@ -37,15 +36,14 @@ export default function MuralScreen() {
     const [podeModerar, setPodeModerar] = useState(false);
     const [denunciando, setDenunciando] = useState<string | null>(null); // id da publicação no modal
 
-    // Publicações que esta usuária denunciou nesta visita (o botão vira "Denunciada")
+    // Publicações denunciadas nesta visita
     const [denunciadas, setDenunciadas] = useState<Set<string>>(new Set());
 
     function marcarComoDenunciada(id: string) {
         setDenunciadas(atual => new Set(atual).add(id));
     }
 
-    // Confere no banco só quando ela toca em "Denunciar" (antes era uma leitura
-    // por publicação, toda vez que o mural abria)
+    // Confere a denúncia só ao tocar em Denunciar
     async function abrirDenuncia(id: string) {
         if (await jaDenunciei(id).catch(() => false)) {
             marcarComoDenunciada(id);
@@ -141,7 +139,7 @@ export default function MuralScreen() {
                             <View style={styles.rodapeCard}>
                                 <Text style={styles.autora}>Anônima</Text>
 
-                                {/* Só a moderadora vê quantas denúncias a publicação tem */}
+                                {/* Contador de denúncias, só para moderadoras */}
                                 {podeModerar && item.denuncias > 0 && (
                                     <Text style={styles.contadorDenuncias}>
                                         {item.denuncias} de {LIMITE_OCULTAR} denúncias

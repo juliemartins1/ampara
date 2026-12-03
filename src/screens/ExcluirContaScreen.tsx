@@ -1,5 +1,4 @@
-// src/screens/ExcluirContaScreen.tsx
-// Exclusão definitiva da conta (LGPD e exigência da Google Play para apps com cadastro).
+// Exclusão definitiva da conta
 import React, { useState } from 'react';
 import { View, Text, Alert, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';

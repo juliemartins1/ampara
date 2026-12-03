@@ -1,8 +1,4 @@
-// src/hooks/useGravacaoSOS.ts
-// Começa a gravar o áudio assim que a tela de emergência abre e, quando a tela
-// vai ser fechada (botão Encerrar, saída rápida para o disfarce...), para a
-// gravação e guarda o arquivo na pasta interna ANTES de a tela sumir.
-// Se o microfone for negado ou falhar, o SOS continua funcionando normalmente.
+// Grava o áudio enquanto a tela de emergência está aberta
 import { useEffect, useRef } from 'react';
 import { PermissionsAndroid, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -14,11 +10,10 @@ import {
 } from 'expo-audio';
 import { guardarRegistro } from '../services/registrosService';
 
-// Pede microfone e notificação. Chamar também na Home, para que os pedidos
-// não apareçam pela primeira vez no meio de uma emergência.
+// Pede microfone e notificação antes da emergência
 export async function pedirPermissoesGravacao() {
     const microfone = await requestRecordingPermissionsAsync();
-    // A notificação é exigida pelo Android para gravar em segundo plano
+    // Android exige notificação para gravar em segundo plano
     const notificacao =
         Platform.OS === 'android'
             ? await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS).catch(() => null)
@@ -50,7 +45,7 @@ export function useGravacaoSOS() {
             try {
                 await prepararGravacao(segundoPlano);
             } catch {
-                // No Expo Go o serviço de segundo plano não existe: grava só com o app aberto
+                // Expo Go: grava só com o app aberto
                 await prepararGravacao(false);
             }
             gravador.record();
@@ -59,8 +54,7 @@ export function useGravacaoSOS() {
         })().catch((erro) => console.log('Gravação: erro ao iniciar', erro));
     }, [gravador]);
 
-    // Segura a saída da tela até o áudio ser salvo e depois segue com a navegação.
-    // Antes, só o botão "Encerrar" salvava; qualquer outra saída perdia o áudio.
+    // Salva o áudio antes de sair da tela
     useEffect(
         () =>
             navigation.addListener('beforeRemove', (e) => {
@@ -68,7 +62,7 @@ export function useGravacaoSOS() {
                 iniciou.current = false;
                 e.preventDefault();
                 (async () => {
-                    await gravador.stop(); // também finaliza se o Android tiver pausado a gravação
+                    await gravador.stop(); // finaliza mesmo se o Android pausou
                     if (gravador.uri) await guardarRegistro(gravador.uri, 'audio', 'm4a');
                     console.log('Gravação: salva');
                 })()

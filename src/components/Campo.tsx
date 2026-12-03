@@ -1,6 +1,4 @@
-// src/components/Campo.tsx
-// Rótulo + campo de texto + mensagem de erro (ou de ajuda).
-// Aceita todas as props normais do TextInput.
+// Rótulo, campo de texto e mensagem de erro
 import React from 'react';
 import { View, Text, TextInput, TextInputProps } from 'react-native';
 import { colors, typography } from '../theme/colors';

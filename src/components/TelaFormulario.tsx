@@ -1,7 +1,5 @@
 
-// src/components/TelaFormulario.tsx
-// Estrutura comum das telas de formulário: teclado não cobre os campos,
-// rolagem, cabeçalho opcional (ícone + título + subtítulo) e cartão opcional.
+// Estrutura comum das telas de formulário
 import React from 'react';
 import {
     View,

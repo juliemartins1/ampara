@@ -1,5 +1,4 @@
-// src/screens/ContatosScreen.tsx
-// Lista os contatos de confiança com opções de editar e excluir.
+// Lista de contatos de confiança
 import React, { useEffect, useState } from 'react';
 import {
     View,
@@ -24,7 +23,7 @@ export default function ContatosScreen({ navigation }: any) {
     const [contatos, setContatos] = useState<Contato[] | null>(null);
     const [erro, setErro] = useState(false);
 
-    // Escuta em tempo real: ao voltar da edição a lista já está atualizada
+    // Atualiza em tempo real
     useEffect(() => ouvirContatos(setContatos, () => setErro(true)), []);
 
     function confirmarExclusao(contato: Contato) {

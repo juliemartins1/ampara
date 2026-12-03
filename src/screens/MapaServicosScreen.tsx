@@ -55,14 +55,7 @@ const labelPorCategoria: Record<CategoriaServico, string> = {
     bombeiros: 'Corpo de Bombeiros',
 };
 
-/**
- * Calcula uma rota usando o OSRM.
- *
- * O OSRM recebe:
- * longitude,latitude;longitude,latitude
- *
- * e devolve a geometria da rota.
- */
+/** Calcula a rota pelo OSRM. */
 async function calcularRota(
     origem: Coordenada,
     destino: Coordenada
@@ -109,12 +102,7 @@ async function calcularRota(
     };
 }
 
-/**
- * Monta a página HTML que será exibida dentro do WebView.
- *
- * O mapa é Leaflet.
- * Os tiles (imagens do mapa) são do OpenStreetMap.
- */
+/** HTML do mapa (Leaflet + OpenStreetMap) para a WebView. */
 function gerarHTMLMapa(
     localizacao: Coordenada | null,
     rota: Rota | null
@@ -251,11 +239,7 @@ body {
 </script>
 
 <script>
-/*
- * Segunda proteção contra falta de internet: se o Leaflet
- * não carregou (ex.: Wi-Fi conectado, mas sem internet),
- * avisa o app para trocar o mapa pela lista de endereços.
- */
+/* Sem Leaflet: avisa o app para mostrar a lista */
 if (typeof L === 'undefined') {
     window.ReactNativeWebView.postMessage(
         JSON.stringify({ tipo: 'MAPA_INDISPONIVEL' })
@@ -276,14 +260,7 @@ const cores = ${coresJSON};
 const labels = ${labelsJSON};
 
 
-/*
- * Cria o mapa.
- *
- * A posição inicial é Rio Grande/RS.
- * zoomControl desligado aqui para reposicionar
- * o botão de zoom no canto inferior direito,
- * como no Google Maps.
- */
+/* Cria o mapa em Rio Grande, zoom no canto inferior */
 const mapa = L.map('map', {
     zoomControl: false
 }).setView(
@@ -294,11 +271,7 @@ const mapa = L.map('map', {
 L.control.zoom({ position: 'bottomright' }).addTo(mapa);
 
 
-/*
- * Tiles do OpenStreetMap — gratuitos, sem API Key.
- * A política de uso do OSM exige a atribuição visível no mapa.
- * Atenção: a ordem na URL é {z}/{x}/{y}.
- */
+/* Tiles do OSM (atribuição obrigatória) */
 L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
@@ -310,10 +283,7 @@ L.tileLayer(
 ).addTo(mapa);
 
 
-/*
- * Envia mensagens do JavaScript
- * para o React Native.
- */
+/* Envia mensagem para o React Native */
 function enviarParaReactNative(dados) {
 
     window.ReactNativeWebView.postMessage(
@@ -322,9 +292,7 @@ function enviarParaReactNative(dados) {
 }
 
 
-/*
- * Adiciona os serviços no mapa.
- */
+/* Marcadores dos serviços */
 servicos.forEach(function(servico) {
 
     const cor =
@@ -332,10 +300,7 @@ servicos.forEach(function(servico) {
         '#8810b7';
 
 
-    /*
-     * Cria um marcador em formato de "pin"
-     * (gota), como no Google Maps.
-     */
+    /* Marcador em formato de pin */
     const icone =
         L.divIcon({
 
@@ -376,10 +341,7 @@ servicos.forEach(function(servico) {
         );
 
 
-    /*
-     * Conteúdo que aparece ao tocar
-     * no marcador.
-     */
+    /* Conteúdo do popup */
     const popup =
 
         '<div>' +
@@ -417,10 +379,7 @@ servicos.forEach(function(servico) {
 });
 
 
-/*
- * Quando a usuária toca em
- * "Como chegar".
- */
+/* Botão Como chegar */
 function pedirRota(id) {
 
     enviarParaReactNative({
@@ -432,10 +391,7 @@ function pedirRota(id) {
 }
 
 
-/*
- * Mostra a localização da usuária como uma
- * bolinha azul pulsante, estilo Google Maps.
- */
+/* Localização da usuária */
 if (localizacaoAtual) {
 
     const iconeUsuario =
@@ -471,9 +427,7 @@ if (localizacaoAtual) {
         .bindPopup('Sua localização');
 
 
-    /*
-     * Centraliza o mapa na usuária.
-     */
+    /* Centraliza na usuária */
     mapa.setView(
         [
             localizacaoAtual.latitude,
@@ -484,10 +438,7 @@ if (localizacaoAtual) {
 }
 
 
-/*
- * Desenha a rota recebida do OSRM,
- * em azul, estilo Google Maps.
- */
+/* Desenha a rota */
 if (
     rotaAtual &&
     rotaAtual.coordinates
@@ -522,10 +473,7 @@ if (
         ).addTo(mapa);
 
 
-    /*
-     * Ajusta o zoom para mostrar
-     * toda a rota.
-     */
+    /* Zoom para mostrar a rota */
     mapa.fitBounds(
         linha.getBounds(),
         {
@@ -543,10 +491,7 @@ if (
 }
 
 
-/*
- * Ordem das categorias na lista offline:
- * Delegacia da Mulher primeiro, por ser o foco do app.
- */
+/* Ordem das categorias na lista offline */
 const ordemCategorias: CategoriaServico[] = [
     'delegacia_mulher',
     'policia',
@@ -562,11 +507,7 @@ const servicosOrdenados = [...servicosApoio].sort(
         ordemCategorias.indexOf(b.categoria)
 );
 
-/**
- * Lista de endereços usada quando não há internet.
- * Os dados vêm de servicosApoio.ts (dentro do app),
- * e o botão Ligar usa o discador, que funciona offline.
- */
+/** Lista de endereços sem internet */
 function ListaServicosOffline({
     aoLigar,
 }: {
@@ -622,11 +563,7 @@ function ListaServicosOffline({
 
 export default function MapaServicosScreen() {
 
-    /*
-     * semInternet: o celular está sem conexão (NetInfo).
-     * mapaIndisponivel: a internet "existe", mas o Leaflet
-     * não carregou dentro da WebView.
-     */
+    /* semInternet: sem conexão; mapaIndisponivel: Leaflet não carregou */
     const [semInternet, setSemInternet] =
         useState(false);
 
@@ -670,10 +607,7 @@ export default function MapaServicosScreen() {
         useState(false);
 
 
-    /*
-     * Obtém a localização da usuária
-     * quando a tela é aberta.
-     */
+    /* Localização da usuária ao abrir a tela */
     useEffect(() => {
 
         obterLocalizacao();
@@ -732,10 +666,7 @@ export default function MapaServicosScreen() {
     }
 
 
-    /**
-     * Solicita ao OSRM a rota entre
-     * a localização atual e o serviço.
-     */
+    /** Pede a rota ao OSRM */
     async function tracarRota(
         servico: ServicoApoio
     ) {
@@ -795,10 +726,7 @@ export default function MapaServicosScreen() {
     }
 
 
-    /**
-     * Recebe mensagens enviadas
-     * pelo Leaflet.
-     */
+    /** Mensagens vindas do Leaflet */
     function processarMensagem(
         event: WebViewMessageEvent
     ) {
@@ -851,9 +779,7 @@ export default function MapaServicosScreen() {
     const ligarPara = (telefone: string) => abrirLink(`tel:${telefone}`, 'Telefone');
 
 
-    /**
-     * Remove a rota da tela.
-     */
+    /** Remove a rota */
     function limparRota() {
 
         setRota(null);
@@ -862,10 +788,7 @@ export default function MapaServicosScreen() {
     }
 
 
-    /*
-     * Sempre que a localização ou a rota
-     * mudar, o HTML do mapa é atualizado.
-     */
+    /* Atualiza o HTML quando a localização ou a rota mudam */
     const htmlMapa =
         useMemo(
             () =>
@@ -881,11 +804,7 @@ export default function MapaServicosScreen() {
         );
 
 
-    /*
-     * Sem internet: mostra só a lista de endereços.
-     * (fica depois de todos os hooks, porque o React
-     * exige que eles rodem sempre na mesma ordem)
-     */
+    /* Sem internet: só a lista (depois dos hooks) */
     if (semInternet || mapaIndisponivel) {
         return <ListaServicosOffline aoLigar={ligarPara} />;
     }
@@ -900,12 +819,11 @@ export default function MapaServicosScreen() {
             <WebView
                 source={{
                     html: htmlMapa,
-                    // Dá uma origem à página: assim as requisições de tiles
-                    // levam o Referer exigido pela política do OpenStreetMap
+                    // Origem da página: Referer exigido pelo OSM
                     baseUrl: 'https://github.com/juliemartins1/ampara',
                 }}
 
-                // Identifica o app nas requisições (exigência do OSM para apps)
+                // Identifica o app (exigência do OSM)
                 userAgent="Ampara/1.0 (+https://github.com/juliemartins1/ampara)"
 
                 style={styles.map}

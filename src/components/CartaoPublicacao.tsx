@@ -1,6 +1,4 @@
-// src/components/CartaoPublicacao.tsx
-// Cartão de uma publicação: categoria, informação à direita (data ou denúncias),
-// texto e um rodapé que muda conforme a tela (mural ou moderação).
+// Cartão de publicação (mural e moderação)
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Publicacao, ROTULOS_CATEGORIA } from '../types/models';

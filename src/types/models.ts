@@ -1,6 +1,4 @@
-// src/types/models.ts
-// Tipos usados em mais de um arquivo. Os tipos de usuária e contato
-// ficam junto dos serviços (usuariaService / contatosService).
+// Tipos compartilhados
 import type { Timestamp } from 'firebase/firestore';
 
 // ---- Contatos de confiança ----

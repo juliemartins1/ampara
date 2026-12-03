@@ -1,6 +1,4 @@
-// src/components/CampoCodigo.tsx
-// Janela simples para digitar um código numérico (4 a 6 dígitos).
-// Visual neutro, para combinar tanto com o bloco de notas quanto com o app.
+// Janela para digitar código numérico
 import React, { useEffect, useState } from 'react';
 import { Modal, View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { colors, spacing, radius } from '../theme/colors';
@@ -63,7 +61,7 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderBottomColor: '#CCC',
         fontSize: 22,
-        color: '#3A3A3A', // sem cor explícita, o Android em tema escuro desenha os pontos em branco
+        color: '#3A3A3A', // cor explícita para o tema escuro
         letterSpacing: 8,
         paddingVertical: spacing.sm,
         textAlign: 'center',

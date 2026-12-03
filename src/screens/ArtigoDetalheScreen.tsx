@@ -1,4 +1,3 @@
-// src/screens/ArtigoDetalheScreen.tsx
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import Markdown from 'react-native-markdown-display';

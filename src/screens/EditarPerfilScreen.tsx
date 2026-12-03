@@ -1,6 +1,4 @@
-// src/screens/EditarPerfilScreen.tsx
-// Edição de nome, telefone e bairro. O e-mail não é editável porque é o
-// login da conta (trocar exigiria verificar o novo e-mail).
+// Edição de nome, telefone e bairro (e-mail não muda)
 import React, { useEffect, useState } from 'react';
 import { View, ActivityIndicator, Alert, StyleSheet } from 'react-native';
 import { getDoc, doc } from 'firebase/firestore';

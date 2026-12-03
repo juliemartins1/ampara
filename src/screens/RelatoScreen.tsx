@@ -1,6 +1,4 @@
-// src/screens/RelatoScreen.tsx
-// Relato de ocorrência: a usuária descreve o fato, tira fotos com a câmera
-// do próprio app (não vão para a galeria) e gera um PDF guardado na pasta interna.
+// Relato de ocorrência com fotos, gera PDF
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Image, Modal, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -84,7 +82,7 @@ export default function RelatoScreen({ navigation }: any) {
     const alternar = <T,>(item: T) => (atuais: T[]) =>
         atuais.includes(item) ? atuais.filter((x) => x !== item) : [...atuais, item];
 
-    // Envia o PDF e os áudios marcados juntos, para a mesma pessoa
+    // Envia o PDF e os áudios juntos
     async function enviar(pdf: string) {
         try {
             await compartilharRegistros([pdf, ...anexos]);
@@ -122,14 +120,14 @@ export default function RelatoScreen({ navigation }: any) {
         }
         setGerando(true);
         try {
-            // O PDF volta em base64 e é gravado direto na pasta interna
+            // Grava o PDF na pasta interna
             const html = await montarHtml({ quando, onde, tipos, descricao, fotos, audios: anexos });
             const { base64 } = await Print.printToFileAsync({ html, base64: true });
             const pdf = await guardarRegistroBase64(base64!, 'relato', 'pdf');
             await guardarVisualizacao(pdf, html); // para ler dentro do app
             Alert.alert('Relato salvo', 'O PDF está em Meus registros.', [
                 { text: 'OK', onPress: () => navigation.goBack() },
-                // Volta para Meus registros já abrindo o relato
+                // Volta para Meus registros abrindo o relato
                 { text: 'Abrir', onPress: () => navigation.popTo('Registros', { abrir: pdf }) },
                 { text: 'Enviar agora', onPress: () => enviar(pdf) },
             ]);

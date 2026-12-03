@@ -1,4 +1,3 @@
-// src/screens/LoginScreen.tsx
 import React, { useState } from 'react';
 import { Text, TouchableOpacity, Alert } from 'react-native';
 import { signInWithEmailAndPassword } from 'firebase/auth';
@@ -38,7 +37,7 @@ export default function LoginScreen({ navigation }: any) {
         try {
             await signInWithEmailAndPassword(auth, email.trim(), senha);
 
-            // Só entra na Home quem já confirmou o código do e-mail
+            // Só entra na Home com o e-mail confirmado
             navigation.reset({ index: 0, routes: [{ name: await rotaDaSessao() }] });
         } catch (error: any) {
             console.error('Erro ao entrar:', error);

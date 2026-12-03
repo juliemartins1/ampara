@@ -1,15 +1,10 @@
-// src/services/registrosService.ts
-// Guarda áudios, fotos e relatos na pasta interna do app.
-// Essa pasta não aparece na galeria nem no gerenciador de arquivos:
-// só o Ampara consegue abrir. Nada disso vai para o Firebase.
+// Áudios, fotos e relatos na pasta interna do app
 import * as FileSystem from 'expo-file-system/legacy';
 import { auth } from './firebaseConfig';
 
 export type TipoRegistro = 'audio' | 'foto' | 'relato';
 
-// Cada conta tem a sua pasta: usuarias/{uid}/registros e usuarias/{uid}/visualizacao.
-// Antes era uma pasta só, e quem entrava com outra conta no mesmo celular
-// via os áudios, fotos e relatos da outra pessoa.
+// Uma pasta por conta
 export function pastaDaUsuaria(uid = auth.currentUser?.uid) {
     if (!uid) throw new Error('Usuária não autenticada.');
     return `${FileSystem.documentDirectory}usuarias/${uid}/`;
@@ -76,9 +71,7 @@ export function lerEmBase64(uri: string) {
     return FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
 }
 
-// Cópia em HTML de cada relato, para ler dentro do app (numa WebView).
-// O Android não mostra PDF dentro de apps, e a pré-visualização de impressão
-// travava em "Preparando visualização". Fica numa pasta à parte, fora da lista.
+// Cópia HTML do relato para ler no app
 const visualizacaoDe = (pdf: string) => `${pastaVisualizacao()}${nomeDoArquivo(pdf)}.html`;
 
 export async function guardarVisualizacao(pdf: string, html: string) {
@@ -98,12 +91,7 @@ export async function apagarRegistro(uri: string) {
     await FileSystem.deleteAsync(visualizacaoDe(uri), { idempotent: true });
 }
 
-// Envia vários arquivos de uma vez: ela escolhe a pessoa uma vez só.
-// Os arquivos são copiados para o cache do app (também privado) porque é a pasta
-// que a react-native-share consegue compartilhar; a cópia mantém o nome e a
-// extensão (.pdf, .m4a), para o celular de quem recebe saber abrir.
-// A biblioteca só existe no APK; o import fica aqui dentro para o resto do app
-// (inclusive o SOS) continuar abrindo no Expo Go.
+// Envia vários arquivos de uma vez (só funciona no APK)
 const PASTA_ENVIO = `${FileSystem.cacheDirectory}envio/`;
 
 export async function compartilharRegistros(uris: string[]) {

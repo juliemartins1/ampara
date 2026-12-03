@@ -1,7 +1,4 @@
-// src/screens/RegistrosScreen.tsx
-// Lista os áudios do SOS, as fotos e os relatos em PDF guardados na pasta interna.
-// Permite abrir (ouvir o áudio, ver a foto, ler o PDF), enviar e apagar.
-// Nada aqui fica na galeria do celular.
+// Meus registros: áudios, fotos e relatos
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, Alert, Image, Modal, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -46,7 +43,7 @@ export default function RegistrosScreen({ navigation, route }: any) {
     async function abrir(uri: string) {
         const tipo = tipoDoRegistro(uri);
         if (tipo === 'audio') {
-            // Tocar no mesmo áudio pausa; tocar de novo continua (ou recomeça, se tinha acabado)
+            // Toque no mesmo áudio pausa ou continua
             if (tocando(uri)) return player.pause();
             if (audioAtual !== uri) {
                 player.replace({ uri });
@@ -64,7 +61,7 @@ export default function RegistrosScreen({ navigation, route }: any) {
         }
     }
 
-    // Vindo da tela de relato com "Abrir": abre o relato recém-criado
+    // Abre o relato recém-criado
     useEffect(() => {
         if (route.params?.abrir) {
             abrir(route.params.abrir);
@@ -154,7 +151,7 @@ export default function RegistrosScreen({ navigation, route }: any) {
                 }}
             />
 
-            {/* Foto ou relato em tela cheia, sem passar pela galeria nem por outro app */}
+            {/* Foto ou relato em tela cheia */}
             <Modal visible={aberto !== null} animationType="fade" onRequestClose={() => setAberto(null)}>
                 <SafeAreaView style={styles.fundoFoto}>
                     {aberto && 'foto' in aberto && (
@@ -210,7 +207,7 @@ const styles = StyleSheet.create({
     miniatura: { width: 40, height: 40, borderRadius: radius.sm },
     fundoFoto: { flex: 1, backgroundColor: colors.black },
     fotoCheia: { flex: 1 },
-    // Fundo escuro: o X precisa aparecer tanto sobre a foto quanto sobre o relato (fundo branco)
+    // Fundo escuro para o X aparecer
     fecharFoto: {
         position: 'absolute',
         top: spacing.xl,

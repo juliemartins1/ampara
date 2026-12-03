@@ -1,10 +1,4 @@
-// Versão da configuração do Firebase usada no navegador (Expo Web).
-// O Metro bundler escolhe este arquivo automaticamente ao rodar com "w"
-// (expo start --web), por causa do sufixo ".web.ts".
-//
-// getReactNativePersistence não existe no bundle web do firebase/auth,
-// por isso essa função usa getAuth normal, que no navegador já usa
-// IndexedDB/localStorage por padrão para manter a sessão.
+// Firebase no navegador (Expo Web)
 
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
