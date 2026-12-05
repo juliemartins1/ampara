@@ -20,8 +20,9 @@ Projeto desenvolvido como Trabalho de Conclusão de Curso do **Tecnólogo em An�
 -  **Mapa de serviços**: delegacias e rede de atendimento de Rio Grande/RS com OpenStreetMap, sem Google Maps
 -  **Modo disfarçado**: instalado, o app aparece como **"Notas"**, com ícone de bloco de notas, e abre como um bloco de notas funcional; a interface real abre por um gesto secreto e, opcionalmente, um código próprio
 -  **Saída rápida**: um botão discreto, em todas as telas, volta na hora para o bloco de notas (o áudio do SOS é salvo antes)
--  **Comunidade**: publicações anônimas de relatos, apoio e dicas, com moderação prévia e denúncia
+-  **Comunidade**: publicações anônimas de relatos, apoio e dicas, com moderação prévia e denúncia (com 3 denúncias, a publicação sai do mural automaticamente)
 -  **Conta segura**: Firebase Auth, verificação obrigatória do e-mail por link, senha de no mínimo 8 caracteres e "Esqueci minha senha"
+-  **Minha conta**: editar perfil (nome, celular e bairro de Rio Grande), alterar senha e excluir a conta
 
 ---
 
@@ -124,6 +125,14 @@ Algumas funções dependem de configurações do `app.json` ou de bibliotecas na
 eas build --platform android --profile preview
 ```
 
+Para apresentações (projeção da tela), use o perfil `defesa`, que é igual ao `preview` mas libera a captura de tela (`EXPO_PUBLIC_PERMITIR_CAPTURA=true`):
+
+```bash
+eas build --platform android --profile defesa
+```
+
+> O APK de uso real deve ser gerado com `preview`, que mantém a tela protegida.
+
 ---
 
 ## Estrutura do projeto
@@ -135,16 +144,26 @@ ampara/
 ├── firestore.rules      # Regras de segurança do Firestore
 ├── src/
 │   ├── components/      # BotaoSOS, BotaoDisfarce, Chips, CampoCodigo e outros reutilizáveis
+│   ├── constants/       # Bairros de Rio Grande (cadastro e perfil)
 │   ├── hooks/           # useGravacaoSOS (gravação de áudio no SOS)
 │   ├── screens/         # Telas do aplicativo
 │   ├── services/        # Firebase, contatos, alerta SOS, registros e moderação
 │   ├── data/            # Serviços de apoio de Rio Grande (mapa)
 │   ├── theme/           # Cores, espaçamentos e tipografia
-│   └── utils/           # Funções utilitárias (links, telefone, validação)
-└── scripts/             # Scripts de apoio (consultas ao Firestore)
+│   ├── types/           # Tipos TypeScript dos dados (usuária, contato, publicação)
+│   └── utils/           # Funções utilitárias (links, telefone, validação, data e hora)
+└── scripts/             # Scripts administrativos (Node.js + firebase-admin)
 ```
 
-> O arquivo `serviceAccountKey.json`, usado pelos scripts administrativos, **não** é versionado.
+### Script administrativo
+
+`scripts/verificar-perfis.js` confere, só lendo, se cada conta do Authentication tem perfil válido no Firestore (e-mail verificado, campos permitidos, celular e bairro):
+
+```bash
+node scripts/verificar-perfis.js
+```
+
+> Ele precisa do arquivo `serviceAccountKey.json` (chave de conta de serviço do Firebase) na raiz do projeto. Esse arquivo **não** é versionado.
 
 ---
 
@@ -162,8 +181,7 @@ ampara/
 - [x] Gravação de áudio ao acionar o SOS
 - [x] Relato de ocorrência em PDF com fotos e áudios anexos
 - [x] Auditoria de segurança (tela protegida, código do disfarce, regras validadas, autoria privada)
-- [ ] App Check (Play Integrity) e restrição da chave de API
-- [ ] Testes de caixa-preta documentados
+- [x] Testes funcionais de caixa-preta executados no APK (todos aprovados)
 
 ### Limitações conhecidas
 
@@ -171,6 +189,13 @@ ampara/
 - O limite de 5 contatos de confiança é garantido pelo app, não pelas regras (as regras do Firestore não contam documentos).
 - A rota do mapa ("Como chegar") consulta o servidor público do OSRM, que recebe a origem e o destino.
 - Quem esquecer o código do disfarce precisa reinstalar o app, o que apaga os registros do celular.
+- Não há App Check (Play Integrity) nem Cloud Functions: a proteção do backend depende só das regras do Firestore.
+- O mapa de serviços não está disponível na versão web (só no Android).
+
+### Trabalhos futuros
+
+- Chat de acolhimento com conversa guiada e checklist de sinais de relacionamento abusivo.
+- Política de privacidade e adequação formal à LGPD.
 
 ---
 
